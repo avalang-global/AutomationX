@@ -345,6 +345,9 @@
       ],
       "@activepieces/piece-promptx-tiktok": [
         "packages/pieces/community/promptx-tiktok/src/index.ts"
+      ],
+      "@avalant/piece-promptx-linkedin": [
+        "packages/pieces/community/promptx-linkedin/src/index.ts"
       ]
     },
     "resolveJsonModule": true
