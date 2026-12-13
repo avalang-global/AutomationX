@@ -14,6 +14,8 @@ import {
 import { billingIssueMessage } from '../common/common';
 import { ChatCompletionMessageParam } from 'openai/resources';
 
+const VISION_MODEL = 'gpt-6-luna';
+
 export const visionPrompt = createAction({
   auth: promptxAuth,
   name: 'vision_prompt',
@@ -152,7 +154,7 @@ export const visionPrompt = createAction({
     });
 
     const completion = await openai.chat.completions.create({
-      model: 'gpt-4o',
+      model: VISION_MODEL,
       messages: [
         ...systemRoleMessages,
         {
@@ -182,7 +184,7 @@ export const visionPrompt = createAction({
     await addTokenUsage(
       {
         userId: `${userId}`,
-        model: 'gpt-4o',
+        model: VISION_MODEL,
         projectId: project.id,
         flowId: flows.current.id,
         component: 'Automationx',

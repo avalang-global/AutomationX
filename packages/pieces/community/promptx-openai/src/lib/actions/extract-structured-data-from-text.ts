@@ -20,7 +20,7 @@ export const extractStructuredDataAction = createAction({
     model: Property.StaticDropdown({
       displayName: 'Model',
       required: true,
-      defaultValue: 'gpt-5-mini',
+      defaultValue: 'gpt-6-luna',
       options: {
         disabled: false,
         options: getOpenAiModelOptions(),
@@ -122,6 +122,11 @@ export const extractStructuredDataAction = createAction({
         },
       ],
       max_completion_tokens: Math.floor(maxTokens),
+      // GPT-6 Luna only supports function calling in Chat Completions with
+      // reasoning effort "none". Not in the openai@4.67.1 typings, hence the cast.
+      ...(model === 'gpt-6-luna'
+        ? ({ reasoning_effort: 'none' } as Record<string, unknown>)
+        : {}),
     });
     const toolCallsResponse = response.choices[0].message.tool_calls;
     if (toolCallsResponse) {

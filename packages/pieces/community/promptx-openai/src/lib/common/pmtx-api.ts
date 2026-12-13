@@ -199,13 +199,13 @@ export const getAiApiKey = async (apiUrl: string, engineToken: string) => {
   return response.body.apiKey;
 };
 
+// Model IDs follow OpenAI's current lineup (https://developers.openai.com/api/docs/models).
+// Check https://developers.openai.com/api/docs/deprecations when updating this list.
 export const getOpenAiModelOptions = () => {
   return [
-    { label: 'GPT-5.1', value: 'gpt-5.1' },
-    { label: 'GPT-5-mini', value: 'gpt-5-mini' },
-    { label: 'GPT-5-nano', value: 'gpt-5-nano' },
-    { label: 'GPT-4.1', value: 'gpt-4.1' },
-    { label: 'GPT-4.1-mini', value: 'gpt-4.1-mini' },
-    { label: 'GPT-4.1-nano', value: 'gpt-4.1-nano' },
+    { label: 'GPT-6.3 Astra', value: 'gpt-6.3-astra' },
+    { label: 'GPT-6.2 Sol', value: 'gpt-6.2-sol' },
+    { label: 'GPT-6.1 Terra', value: 'gpt-6.1-terra' },
+    { label: 'GPT-6 Luna', value: 'gpt-6-luna' },
   ];
-}
+};

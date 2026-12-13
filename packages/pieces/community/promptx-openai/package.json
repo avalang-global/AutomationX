@@ -1,6 +1,6 @@
 {
   "name": "@avalant/piece-promptx-openai",
-  "version": "0.0.9",
+  "version": "0.0.10",
   "dependencies": {
     "openai": "4.67.1",
     "tiktoken": "^1.0.22"
