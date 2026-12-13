@@ -152,6 +152,23 @@ export const tokenLimit = 32000;
 
 export const modelTokenLimit = (model: string) => {
   switch (model) {
+    case 'gpt-6.3-astra':
+    case 'gpt-6.2-sol':
+    case 'gpt-6.1-terra':
+    case 'gpt-6-luna':
+      return 1050000;
+    case 'gpt-5.1':
+    case 'gpt-5':
+    case 'gpt-5-mini':
+    case 'gpt-5-nano':
+      return 400000;
+    case 'gpt-4.1':
+    case 'gpt-4.1-mini':
+    case 'gpt-4.1-nano':
+      return 1047576;
+    case 'gpt-4o':
+    case 'gpt-4o-mini':
+      return 128000;
     case 'gpt-4-1106-preview':
       return 128000;
     case 'gpt-4-vision-preview':

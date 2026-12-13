@@ -36,7 +36,7 @@ export const askOpenAI = createAction({
       required: true,
       description:
         'The model which will generate the completion. Some models are suitable for natural language tasks, others specialize in code.',
-      defaultValue: 'gpt-4.1-mini',
+      defaultValue: 'gpt-6-luna',
       options: {
         disabled: false,
         options: getOpenAiModelOptions(),
